@@ -1,5 +1,22 @@
 ---
 services:
+  obsidian:
+    image: lscr.io/linuxserver/obsidian:latest
+    container_name: obsidian
+    environment:
+      - PUID=${PGID}
+      - PGID=${PUID}
+      - TZ=${TIMEZONE}
+    volumes:
+      - './obsidian/config:/config'
+      - ${NEXTCLOUD_DATA}:/data/nextcloud_files
+    ports:
+      - 3009:3000
+      - 3010:3001
+    shm_size: "1gb"
+    devices: 
+      - '/dev/dri'
+    restart: unless-stopped
   filebrowser:
     image: filebrowser/filebrowser:s6
     container_name: filebrowser
