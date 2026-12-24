@@ -1,0 +1,18 @@
+---
+services:
+  brave:
+    image: lscr.io/linuxserver/brave:latest
+    container_name: brave
+    environment: 
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=%{TIMEZONE}
+    volumes:
+      - './brave/config:/config'
+    ports:
+      - 3003:3000
+      - 3004:3001
+    shm_size: "1gb"
+    devices: 
+      - '/dev/dri'
+    restart: unless-stopped
