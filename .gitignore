@@ -1,9 +1,19 @@
-*/.env
-*.env
-*/
-#!*/*.yaml
-#!*/*.yml
-*/*.log
-*/.log
-*/*.logs
-*.log
+# Ignore everything by default
+*
+
+# Only allow Git to look inside top-level folders (skips nested app data folders)
+!/*/
+
+# Track YAML files in root and 1 level deep
+!/*.yaml
+!/*.yml
+!/*/*.yaml
+!/*/*.yml
+
+# Core repo files
+!.gitignore
+!.env.sample
+
+# Optional: remove any of these if you strictly want YAML-only
+!crontab
+!scripts/*
