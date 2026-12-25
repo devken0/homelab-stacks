@@ -4,8 +4,8 @@ services:
     image: lscr.io/linuxserver/obsidian:latest
     container_name: obsidian
     environment:
-      - PUID=${PGID}
-      - PGID=${PUID}
+      - PUID=${NEXTCLOUD_DATA_UID}
+      - PGID=${NEXTCLOUD_DATA_GID}
       - TZ=${TIMEZONE}
     volumes:
       - './obsidian/config:/config'
